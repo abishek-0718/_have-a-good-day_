@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Happiness ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #ffd6e7);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(15px);
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(255,70,130,0.2);
+    border: 1px solid rgba(255,255,255,0.8);
+    z-index: 5;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flower {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #ff4f87;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff5c8a, #ff91b5);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(255,80,130,0.3);
+    transition: 0.3s;
+    margin: 5px;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    animation: appear 1s ease;
+}
+
+.envelope {
+    font-size: 65px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+#letter {
+    display: none;
+    background: #fff0f5;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 15px;
+    color: #e84b83;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+#finalMessage {
+    color: #ff4081;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    color: #bb7190;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="flower">🌷</div>
+
+    <h1>Hey, Sunshine! ❤️</h1>
+
+    <div class="subtitle">A LITTLE REMINDER FOR YOU</div>
+
+    <p>
+        Hey! I don't know how your day went,
+        but I hope this little corner of the internet
+        makes you smile. 🌸
+        <br><br>
+        Not every day has to be perfect.
+        You deserve peaceful moments, happiness
+        and all the beautiful things life has to offer.
+        <br><br>
+        So take a deep breath.
+        Tomorrow is another chance. ✨
+    </p>
+
+    <button onclick="openSurprise()">
+        A Little Surprise For You 💌
+    </button>
+
+    <div id="surprise">
+
+        <h2 style="color:#ff5c8a; margin:15px;">
+            A tiny gift! 🌹
+        </h2>
+
+        <div class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <p>Tap the little envelope to open your letter!</p>
+
+        <div id="letter">
+            <h2>Dear Sunshine 🌻</h2>
+
+            <p>
+                I just want you to remember something...
+                <br><br>
+                You don't have to pretend to be happy
+                every single day.
+                <br><br>
+                It's okay to have bad days.
+                It's okay to take a break.
+                It's okay to start again.
+                <br><br>
+                Never forget that you matter,
+                your happiness matters,
+                and you deserve good things.
+                <br><br>
+                Here's a little virtual hug
+                and a thousand smiles for you! ❤️
+            </p>
+
+            <div id="finalMessage">
+                Keep shining, sunshine! ✨
+            </div>
+
+            <button onclick="makeMagic()">
+                More Happiness! 💗
+            </button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with a little kindness and lots of good wishes ❤️
+    </div>
+
+</div>
+
+<script>
+
+function createHearts(count) {
+
+    for (let i = 0; i < count; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️","💗","💕","🌸","✨","🌷"]
+        [Math.floor(Math.random() * 6)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+        heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9000);
+    }
+}
+
+function openSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    createHearts(25);
+}
+
+function openLetter() {
+
+    document.getElementById("letter").style.display = "block";
+
+    createHearts(35);
+}
+
+function makeMagic() {
+
+    const messages = [
+        "You are stronger than you think! ❤️",
+        "Sending you a sky full of smiles! 🌈",
+        "May tomorrow be kinder to you! 🌷",
+        "You deserve all the happiness! 💗",
+        "One bad day doesn't define your life! ✨"
+    ];
+
+    document.getElementById("finalMessage").innerHTML =
+    messages[Math.floor(Math.random() * messages.length)];
+
+    createHearts(40);
+}
+
+setInterval(() => createHearts(2), 2500);
+
+</script>
+
+</body>
+</html>
